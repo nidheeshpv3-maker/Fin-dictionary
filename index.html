@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Dictionary - Malayalam</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --container-bg: white;
+            --text-color: #333;
+            --entry-border: #eee;
+        }
+
+        .dark-mode {
+            --bg-color: #1a1a1a;
+            --container-bg: #2d2d2d;
+            --text-color: #e0e0e0;
+            --entry-border: #444;
+        }
+
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            padding: 20px; 
+            background-color: var(--bg-color); 
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+
+        .container { 
+            max-width: 600px; 
+            margin: auto; 
+            background: var(--container-bg); 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+        }
+
+        .header-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        h1 { margin: 0; font-size: 22px; color: #2c3e50; }
+        .dark-mode h1 { color: #3498db; }
+
+        #searchBar { 
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 10px; 
+            border: 2px solid #3498db; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            font-size: 16px;
+            background: var(--container-bg);
+            color: var(--text-color);
+            outline: none;
+        }
+
+        .instruction {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .entry { padding: 15px; border-bottom: 1px solid var(--entry-border); animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .english { font-weight: bold; color: #d35400; font-size: 18px; display: block; }
+        .malayalam { font-size: 19px; color: #27ae60; margin-top: 5px; display: block; }
+
+        .toggle-btn {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .dark-mode .toggle-btn { background: #f1c40f; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-area">
+        <h1>ധനകാര്യ നിഘണ്ടു</h1>
+        <button class="toggle-btn" onclick="toggleDarkMode()">Dark Mode</button>
+    </div>
+    
+    <input type="text" id="searchBar" placeholder="ഇവിടെ ടൈപ്പ് ചെയ്യുക..." onkeyup="searchDict()">
+    <p class="instruction" id="msg">തിരയുന്ന വാക്ക് മുകളിൽ ടൈപ്പ് ചെയ്യുക</p>
+
+    <div id="dictionaryList"></div>
+</div>
+
+<script>
+    const financialData = [
+        { eng: "Asset", mal: "ആസ്തി" },
+        { eng: "Liability", mal: "ബാധ്യത" },
+        { eng: "Revenue", mal: "വരുമാനം" },
+        { eng: "Expenditure", mal: "ചെലവ്" },
+        { eng: "Interest", mal: "പലിശ" },
+        { eng: "Investment", mal: "നിക്ഷേപം" },
+        { eng: "Dividend", mal: "ലാഭവിഹിതം" },
+        { eng: "Capital", mal: "മൂലധനം" },
+        { eng: "Stock", mal: "ഓഹരി" },
+        { eng: "Ratio", mal: "അനുപാതം" }
+    ];
+
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        const btn = document.querySelector('.toggle-btn');
+        btn.innerText = document.body.classList.contains('dark-mode') ? "Light Mode" : "Dark Mode";
+    }
+
+    function searchDict() {
+        const query = document.getElementById('searchBar').value.toLowerCase();
+        const list = document.getElementById('dictionaryList');
+        const msg = document.getElementById('msg');
+        
+        // സെർച്ച് ബാർ കാലിയാണെങ്കിൽ റിസൾട്ട് കാണിക്കണ്ട
+        if (query.trim() === "") {
+            list.innerHTML = '';
+            msg.style.display = 'block';
+            return;
+        }
+
+        msg.style.display = 'none';
+        
+        const filtered = financialData.filter(item => 
+            item.eng.toLowerCase().includes(query) || 
+            item.mal.includes(query)
+        );
+
+        displayData(filtered);
+    }
+
+    function displayData(data) {
+        const list = document.getElementById('dictionaryList');
+        list.innerHTML = '';
+        
+        if (data.length === 0) {
+            list.innerHTML = '<p style="text-align:center; color: red;">വാക്കുകൾ കണ്ടെത്തിയില്ല!</p>';
+            return;
+        }
+
+        data.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'entry';
+            div.innerHTML = `<span class="english">${item.eng}</span>
+                             <span class="malayalam">${item.mal}</span>`;
+            list.appendChild(div);
+        });
+    }
+</script>
+
+</body>
+</html>
